@@ -61,7 +61,8 @@ function resultDenyList(policy, tools) {
 }
 
 async function payloadChecks(client, tool, denyList) {
-  const firstString = Object.values(tool.inputSchema?.properties ?? {}).find((schema) => schema.type === 'string');
+  const firstString = Object.values(tool.inputSchema?.properties ?? {})
+    .find((schema) => schema.type === 'string' && !schema.enum?.length);
   const results = [];
   for (const payload of argumentPayloads(firstString?.maxLength)) {
     const { args, placed } = sampleArguments(tool, payload.value);
